@@ -15,14 +15,13 @@
         var consumo_NecessarioLitros = distancia_Percorrida / consumo_Medio;
 
         let quantidade_Postos_Pesquisados = parseInt(prompt("Em quantos postos você pesquisou?"));
-        let menor_ValorEncontrado = Infinity;
+        var menor_ValorEncontrado = Infinity;
         let soma_total_Valores = 0;
 
         //Estrutura de repeticao que repete atraves do valor de quantidade_Postos.
         for (let i = 0; i < quantidade_Postos_Pesquisados; i++) {
             //Cada valor é avaliado
             var valores_Postos = parserValor(prompt(`Digite o valor encontrado (em R$) no posto ${i + 1}`));
-            mostrarTexto(valores_Postos)
             //Variavel que retorna verdadeiro(true) ou falso(false)
             let Nan = validar(valores_Postos);
 
@@ -38,6 +37,10 @@
             };
 
         };
+
+        if(menor_ValorEncontrado === Infinity){
+            menor_ValorEncontrado = 0;
+        }
 
         const media = soma_total_Valores / quantidade_Postos_Pesquisados
         const gasto_Diario = 2 * (consumo_NecessarioLitros * menor_ValorEncontrado);
@@ -62,7 +65,11 @@
 
         //funçao que troca virgula(,) por ponto (.) e transforma em numero real
         function parserValor(numero) {
-            return parseFloat(numero.replace(",", "."));
+            if(numero === null){
+                return alert("Nenhum valor recebido");
+            }else{
+                return parseFloat(numero.replace(",", "."));
+            }
         }
 
         //Funçao que valida se o valor recebido é ou nao um numero
