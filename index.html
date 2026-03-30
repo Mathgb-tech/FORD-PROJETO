@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let distancia_Percorrida = parserValor(prompt("Qual a distância percorrida da sua casa até seu trabalho(em KM)?"));
+        let consumo_Medio = parserValor(prompt("Qual o cunsumo médio do seu veículo (em KM/L)?"));
+
+        var consumo_NecessarioLitros = distancia_Percorrida / consumo_Medio;
+
+        let quantidade_Postos_Pesquisados = parseInt(prompt("Em quantos postos você pesquisou?"));
+        let menor_ValorEncontrado = Infinity;
+        let soma_total_Valores = 0;
+
+        //Estrutura de repeticao que repete atraves do valor de quantidade_Postos.
+        for (let i = 0; i < quantidade_Postos_Pesquisados; i++) {
+            //Cada valor é avaliado
+            var valores_Postos = parserValor(prompt(`Digite o valor encontrado (em R$) no posto ${i + 1}`));
+            mostrarTexto(valores_Postos)
+            //Variavel que retorna verdadeiro(true) ou falso(false)
+            let Nan = validar(valores_Postos);
+
+            //Se a variavel Nan retornar falso (que seria numero), continua o processo normal
+            if (Nan === false) {
+                soma_total_Valores += valores_Postos;
+                //Outra condicional para verificar qual o menor valor dentre os digitados
+                if (valores_Postos < menor_ValorEncontrado) {
+                    menor_ValorEncontrado = valores_Postos
+                };
+            } else if (Nan === true) {
+                alert("Valor invalido"); //Se a variavel retonar true(que é tudo diferente de um numero) ele retorna um alert de valor invalido e nao contabiliza
+            };
+
+        };
+
+        const media = soma_total_Valores / quantidade_Postos_Pesquisados
+        const gasto_Diario = 2 * (consumo_NecessarioLitros * menor_ValorEncontrado);
+
+
+        //Tofixed server para reduzir o numero de casas decimais, caso o resultado der um decimal nao exato
+        mostrarTexto(`O consumo necessário é ${consumo_NecessarioLitros} Litros`);
+        mostrarTexto(`O menor valor pesquisado é R$${menor_ValorEncontrado.toFixed(2)}`);
+        mostrarTexto(`A média dos valores dos postos pesquisados é : R$${media.toFixed(2)}`);
+        mostrarTexto(`O gasto diário é ${gasto_Diario.toFixed(2)}R$`);
+
+        //Funçao para pular linha
+        function pularLinha() {
+            return document.write("<br> <br>");
+        }
+
+        //Funcao que recebe um parametro e exibem em texto no html, junto com a funçao pular linha
+        function mostrarTexto(texto) {
+            document.write(texto);
+            pularLinha();
+        }
+
+        //funçao que troca virgula(,) por ponto (.) e transforma em numero real
+        function parserValor(numero) {
+            return parseFloat(numero.replace(",", "."));
+        }
+
+        //Funçao que valida se o valor recebido é ou nao um numero
+        function validar(x) {
+            return isNaN(x);
+        }
+    </script>
+</body>
+
+</html>
