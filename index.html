@@ -9,48 +9,9 @@
 
 <body>
     <script>
-        let distancia_Percorrida = parserValor(prompt("Qual a distância percorrida da sua casa até seu trabalho(em KM)?"));
-        let consumo_Medio = parserValor(prompt("Qual o cunsumo médio do seu veículo (em KM/L)?"));
-
-        var consumo_NecessarioLitros = distancia_Percorrida / consumo_Medio;
-
-        let quantidade_Postos_Pesquisados = parseInt(prompt("Em quantos postos você pesquisou?"));
-        var menor_ValorEncontrado = Infinity;
-        let soma_total_Valores = 0;
-
-        //Estrutura de repeticao que repete atraves do valor de quantidade_Postos.
-        for (let i = 0; i < quantidade_Postos_Pesquisados; i++) {
-            //Cada valor é avaliado
-            var valores_Postos = parserValor(prompt(`Digite o valor encontrado (em R$) no posto ${i + 1}`));
-            //Variavel que retorna verdadeiro(true) ou falso(false)
-            let Nan = validar(valores_Postos);
-
-            //Se a variavel Nan retornar falso (que seria numero), continua o processo normal
-            if (Nan === false) {
-                soma_total_Valores += valores_Postos;
-                //Outra condicional para verificar qual o menor valor dentre os digitados
-                if (valores_Postos < menor_ValorEncontrado) {
-                    menor_ValorEncontrado = valores_Postos
-                };
-            } else if (Nan === true) {
-                alert("Valor invalido"); //Se a variavel retonar true(que é tudo diferente de um numero) ele retorna um alert de valor invalido e nao contabiliza
-            };
-
-        };
-
-        if(menor_ValorEncontrado === Infinity){
-            menor_ValorEncontrado = 0;
-        }
-
-        const media = soma_total_Valores / quantidade_Postos_Pesquisados
-        const gasto_Diario = 2 * (consumo_NecessarioLitros * menor_ValorEncontrado);
-
-
-        //Tofixed server para reduzir o numero de casas decimais, caso o resultado der um decimal nao exato
-        mostrarTexto(`O consumo necessário é ${consumo_NecessarioLitros} Litros`);
-        mostrarTexto(`O menor valor pesquisado é R$${menor_ValorEncontrado.toFixed(2)}`);
-        mostrarTexto(`A média dos valores dos postos pesquisados é : R$${media.toFixed(2)}`);
-        mostrarTexto(`O gasto diário é ${gasto_Diario.toFixed(2)}R$`);
+        //------------
+        //FUNÇOES
+        //------------
 
         //Funçao para pular linha
         function pularLinha() {
@@ -64,18 +25,78 @@
         }
 
         //funçao que troca virgula(,) por ponto (.) e transforma em numero real
-        function parserValor(numero) {
-            if(numero === null){
-                return alert("Nenhum valor recebido");
-            }else{
-                return parseFloat(numero.replace(",", "."));
+        function parserValor(mensagem) {
+            let entrada;
+            let valor;
+            let ehInvalido;
+
+            do {
+    
+                entrada = prompt(mensagem);
+
+                if (entrada === null || entrada === "" || entrada === "  ") {
+                    alert("Operação cancelada. Digite um número para continuar");
+                    continue;
+                }
+
+                ehInvalido = isNaN(entrada);
+
+                if (ehInvalido) {
+                    alert("Número inválido! Por favor, digite apenas algarismos.");
+                    continue;
+                }
+
+                valor = parseFloat(entrada.replace(",", "."));
+
+                if(valor <= 0){
+                    alert("Digite valor maior que zero!");
+                    continue;
+                }
+
+            } while (entrada === null || isNaN(valor) || valor <= 0);
+
+            return valor;
+        }
+
+        //Entrada de dados
+
+        let distancia_Percorrida = parserValor("Digite um numero");
+
+        let consumo_Medio = parserValor("Qual o cunsumo médio do seu veículo (em KM/L)?");
+
+        var consumo_NecessarioLitros = distancia_Percorrida / consumo_Medio;
+
+        let quantidade_Postos_Pesquisados = parserValor("Em quantos postos você pesquisou?");
+
+        var menor_ValorEncontrado = Infinity;
+
+        let soma_total_Valores = 0;
+
+        let validos = 0;
+
+        //Estrutura de repeticao que repete atraves do valor de quantidade_Postos.
+        for (let i = 0; i < quantidade_Postos_Pesquisados; i++) {
+            var valores_Postos = parserValor(`Digite o valor do posto ${i + 1}`);
+            soma_total_Valores += valores_Postos;
+
+            if (valores_Postos < menor_ValorEncontrado) {
+                menor_ValorEncontrado = valores_Postos;
             }
         }
 
-        //Funçao que valida se o valor recebido é ou nao um numero
-        function validar(x) {
-            return isNaN(x);
-        }
+        const media = soma_total_Valores / quantidade_Postos_Pesquisados
+        const gasto_Diario = 2 * (consumo_NecessarioLitros * menor_ValorEncontrado);
+
+        //------------
+        //SAIDA
+        //------------
+
+        //Tofixed server para reduzir o numero de casas decimais, caso o resultado der um decimal nao exato
+        mostrarTexto(`O consumo necessário é ${consumo_NecessarioLitros} Litros`);
+        mostrarTexto(`O menor valor pesquisado é R$${menor_ValorEncontrado.toFixed(2)}`);
+        mostrarTexto(`A média dos valores dos postos pesquisados é : R$${media.toFixed(2)}`);
+        mostrarTexto(`O gasto diário é ${gasto_Diario.toFixed(2)}R$`);
+
     </script>
 </body>
 
