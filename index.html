@@ -9,13 +9,11 @@
 
 <body>
     <script>
-        //------------
         //FUNÇOES
-        //------------
 
         //Funçao para pular linha
         function pularLinha() {
-            return document.write("<br> <br>");
+            document.write("<br> <br>");
         }
 
         //Funcao que recebe um parametro e exibem em texto no html, junto com a funçao pular linha
@@ -24,18 +22,81 @@
             pularLinha();
         }
 
-        //funçao que troca virgula(,) por ponto (.) e transforma em numero real
-        function parserValor(mensagem) {
+        //Funcao que verifica se um numero é inteiro ou se é flutuante.
+        function parserValorInteiro(mensagem) {
             let entrada;
             let valor;
             let ehInvalido;
 
             do {
-    
+
                 entrada = prompt(mensagem);
 
-                if (entrada === null || entrada === "" || entrada === "  ") {
+                if (entrada === null) {
                     alert("Operação cancelada. Digite um número para continuar");
+                    continue;
+                }
+
+                if (entrada.trim() == "") {
+                    alert("Nenhum valor digitado, digite um valor para começar!");
+                    continue;
+                }
+
+                if (entrada <= 0) {
+                    alert("Digite número maior que zero!");
+                    continue;
+                }
+
+                entrada = entrada.replace(",",".")
+
+                ehInvalido = isNaN(entrada);
+
+                if (ehInvalido) {
+                    alert("Número inválido! Por favor, digite apenas algarismos.");
+                    continue;
+                }
+
+                valor = Number(entrada);
+
+                if (!Number.isInteger(valor)) {
+                    alert("So pode ser numeros inteiros!");
+                    continue;
+                }
+
+                if (valor <= 0) {
+                    alert("Digite valor maior que zero!");
+                    continue;
+                }
+
+            } while (isNaN(valor) || !Number.isInteger(valor));
+
+            return valor;
+        }
+
+        //funçao que troca virgula(,) por ponto (.) e transforma em numero real
+        function parserValorFlutuante(mensagem) {
+            let entrada;
+            let valor;
+            let ehInvalido;
+
+            do {
+
+                entrada = prompt(mensagem);
+
+                if (entrada === null) {
+                    alert("Operação cancelada. Digite um número para continuar");
+                    continue;
+                }
+
+                entrada = entrada.replace(",", ".");
+
+                if (entrada.trim() == "") {
+                    alert("Nenhum valor digitado, digite um valor para começar!");
+                    continue;
+                }
+
+                if (entrada <= 0) {
+                    alert("Digite número maior que zero!");
                     continue;
                 }
 
@@ -46,27 +107,27 @@
                     continue;
                 }
 
-                valor = parseFloat(entrada.replace(",", "."));
+                valor = parseFloat(entrada);
 
-                if(valor <= 0){
+                if (valor <= 0) {
                     alert("Digite valor maior que zero!");
                     continue;
                 }
 
-            } while (entrada === null || isNaN(valor) || valor <= 0);
+            } while (isNaN(valor));
 
             return valor;
         }
 
         //Entrada de dados
 
-        let distancia_Percorrida = parserValor("Digite um numero");
+        let distancia_Percorrida = parserValorFlutuante("Qual a distância percorrida da sua casa até seu trabalho? (em km)?");
 
-        let consumo_Medio = parserValor("Qual o cunsumo médio do seu veículo (em KM/L)?");
+        let consumo_Medio = parserValorFlutuante("Qual o cunsumo médio do seu veículo (em KM/L)?");
 
         var consumo_NecessarioLitros = distancia_Percorrida / consumo_Medio;
 
-        let quantidade_Postos_Pesquisados = parserValor("Em quantos postos você pesquisou?");
+        let quantidade_Postos_Pesquisados = parserValorInteiro("Em quantos postos você pesquisou?");
 
         var menor_ValorEncontrado = Infinity;
 
@@ -76,7 +137,7 @@
 
         //Estrutura de repeticao que repete atraves do valor de quantidade_Postos.
         for (let i = 0; i < quantidade_Postos_Pesquisados; i++) {
-            var valores_Postos = parserValor(`Digite o valor do posto ${i + 1}`);
+            var valores_Postos = parserValorFlutuante(`Digite o valor do posto ${i + 1}`);
             soma_total_Valores += valores_Postos;
 
             if (valores_Postos < menor_ValorEncontrado) {
@@ -87,15 +148,13 @@
         const media = soma_total_Valores / quantidade_Postos_Pesquisados
         const gasto_Diario = 2 * (consumo_NecessarioLitros * menor_ValorEncontrado);
 
-        //------------
         //SAIDA
-        //------------
 
         //Tofixed server para reduzir o numero de casas decimais, caso o resultado der um decimal nao exato
         mostrarTexto(`O consumo necessário é ${consumo_NecessarioLitros} Litros`);
         mostrarTexto(`O menor valor pesquisado é R$${menor_ValorEncontrado.toFixed(2)}`);
         mostrarTexto(`A média dos valores dos postos pesquisados é : R$${media.toFixed(2)}`);
-        mostrarTexto(`O gasto diário é ${gasto_Diario.toFixed(2)}R$`);
+        mostrarTexto(`O gasto diário é: R$${gasto_Diario.toFixed(2)}R$`);
 
     </script>
 </body>
